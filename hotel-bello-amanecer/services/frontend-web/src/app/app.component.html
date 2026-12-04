@@ -9,16 +9,46 @@
     <path d="M0 450 L220 380 L430 460 L650 390 L880 470 L1060 420 L1200 460 V520 H0Z" fill="#23213f"/>
     <path d="M0 495 Q300 450 600 490 T1200 480 V520 H0Z" fill="#111a30"/>
   </svg>
-  <nav><span class="marca">Bello Amanecer</span><span>Hotel · Reservas en línea</span></nav>
+  <nav><span class="marca">Bello Amanecer</span><span class="acciones">
+      <button type="button" class="enlace" (click)="cambiarVista()">{{ vista === 'cliente' ? 'Administrador' : 'Volver a reservas' }}</button>
+      <button type="button" class="campana" (click)="abrirCampana()" aria-label="Notificaciones">🔔<b *ngIf="nuevos[vista] > 0">{{ nuevos[vista] }}</b></button>
+    </span></nav>
   <div class="titular">
     <h1>Hotel Bello Amanecer</h1>
     <p>Su descanso comienza aquí</p>
   </div>
 </header>
 
+<div class="avisos" *ngIf="campana">
+  <strong>Notificaciones</strong>
+  <p *ngIf="avisos[vista].length === 0">No tiene notificaciones.</p>
+  <p *ngFor="let a of avisos[vista]">{{ a }}</p>
+</div>
+
 <main>
   <p class="ok" *ngIf="mensaje">{{ mensaje }}</p>
   <p class="error" *ngIf="error">{{ error }}</p>
+
+  <section *ngIf="vista === 'admin'">
+    <h2>Panel de administrador</h2>
+    <form *ngIf="!adminActivo" (ngSubmit)="ingresar()">
+      <label>Contraseña <input type="password" name="clave" [(ngModel)]="claveAdmin" required></label>
+      <button type="submit">Ingresar</button>
+    </form>
+    <ng-container *ngIf="adminActivo">
+      <button type="button" (click)="salir()">Cerrar sesión</button>
+      <p *ngIf="reservasAdmin.length === 0">Aún no hay reservas.</p>
+      <div class="tabla"><table *ngIf="reservasAdmin.length > 0">
+        <thead><tr><th>Huésped</th><th>Correo</th><th>Entrada</th><th>Salida</th><th>Total</th><th>Estado</th></tr></thead>
+        <tbody><tr *ngFor="let r of reservasAdmin">
+          <td>{{ r.nombre }}</td><td>{{ r.email }}</td><td>{{ r.fechaEntrada }}</td><td>{{ r.fechaSalida }}</td>
+          <td>S/ {{ r.total | number:'1.2-2' }}</td><td [class]="r.estado">{{ r.estado }}</td>
+        </tr></tbody>
+      </table></div>
+    </ng-container>
+  </section>
+
+  <ng-container *ngIf="vista === 'cliente'">
 
   <section>
     <h2>1. Consultar disponibilidad</h2>
@@ -84,4 +114,5 @@
       Del {{ consulta.fechaEntrada }} al {{ consulta.fechaSalida }}
     </div>
   </section>
+  </ng-container>
 </main>
