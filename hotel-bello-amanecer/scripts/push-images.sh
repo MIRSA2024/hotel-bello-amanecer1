@@ -4,7 +4,7 @@ set -euo pipefail
 export MSYS_NO_PATHCONV=1
 cd "$(dirname "$0")/.."
 
-export AWS_REGION=${AWS_REGION:-us-east-1}
+export AWS_REGION=${AWS_REGION:-us-east-2}
 export ACCOUNT_ID=$(aws sts get-caller-identity --query Account --output text)
 export ECR=$ACCOUNT_ID.dkr.ecr.$AWS_REGION.amazonaws.com
 export TAG=${TAG:-$(git rev-parse --short HEAD 2>/dev/null || echo "local-$(date +%Y%m%d%H%M)")}

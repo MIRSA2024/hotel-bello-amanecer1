@@ -21,7 +21,7 @@ management:
         enabled: true
 
 app:
-  aws-region: ${AWS_REGION:us-east-1}
+  aws-region: ${AWS_REGION:us-east-2}
   sqs-endpoint: ${SQS_ENDPOINT:}
   sqs-queue-entrada: ${SQS_QUEUE_ENTRADA:q-reservas}
   sqs-queue-salida: ${SQS_QUEUE_SALIDA:q-notificaciones}

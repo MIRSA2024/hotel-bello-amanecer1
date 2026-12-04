@@ -71,6 +71,22 @@ resource "aws_db_instance" "main" {
   }
 }
 
+# Clave del panel de administrador (ADMIN_PASSWORD)
+resource "random_password" "admin" {
+  length  = 20
+  special = false
+}
+
+resource "aws_secretsmanager_secret" "admin" {
+  name                    = "hba/admin-password"
+  recovery_window_in_days = 0
+}
+
+resource "aws_secretsmanager_secret_version" "admin" {
+  secret_id     = aws_secretsmanager_secret.admin.id
+  secret_string = random_password.admin.result
+}
+
 # Clave de SendGrid (MAIL_API_KEY). Queda con un valor de relleno: en el laboratorio el
 # servicio usa MAIL_PROVIDER=log y solo registra el correo. Para enviar correos reales,
 # reemplazar el valor desde la consola de Secrets Manager y poner MAIL_PROVIDER=sendgrid.

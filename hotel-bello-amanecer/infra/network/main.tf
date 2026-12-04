@@ -1,11 +1,11 @@
 locals {
   subnets = {
-    public-a      = { cidr = "10.0.1.0/24", az = "us-east-1a", tier = "public" }
-    public-b      = { cidr = "10.0.2.0/24", az = "us-east-1b", tier = "public" }
-    private-app-a = { cidr = "10.0.11.0/24", az = "us-east-1a", tier = "app" }
-    private-app-b = { cidr = "10.0.12.0/24", az = "us-east-1b", tier = "app" }
-    private-db-a  = { cidr = "10.0.21.0/24", az = "us-east-1a", tier = "db" }
-    private-db-b  = { cidr = "10.0.22.0/24", az = "us-east-1b", tier = "db" }
+    public-a      = { cidr = "10.0.1.0/24", az = "us-east-2a", tier = "public" }
+    public-b      = { cidr = "10.0.2.0/24", az = "us-east-2b", tier = "public" }
+    private-app-a = { cidr = "10.0.11.0/24", az = "us-east-2a", tier = "app" }
+    private-app-b = { cidr = "10.0.12.0/24", az = "us-east-2b", tier = "app" }
+    private-db-a  = { cidr = "10.0.21.0/24", az = "us-east-2a", tier = "db" }
+    private-db-b  = { cidr = "10.0.22.0/24", az = "us-east-2b", tier = "db" }
   }
 }
 

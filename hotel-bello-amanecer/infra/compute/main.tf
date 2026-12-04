@@ -39,7 +39,7 @@ resource "aws_launch_template" "ecs" {
   instance_type = var.instance_type
 
   iam_instance_profile {
-    name = "LabInstanceProfile" # AWS Academy no permite crear roles propios
+    name = aws_iam_instance_profile.node.name
   }
 
   vpc_security_group_ids = [var.sg_app_id]
@@ -244,6 +244,4 @@ resource "aws_lb_listener" "http" {
   }
 }
 
-data "aws_iam_role" "lab" {
-  name = "LabRole"
-}
+

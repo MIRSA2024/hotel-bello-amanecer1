@@ -20,7 +20,7 @@ variable "sg_app_id" {
 
 variable "instance_type" {
   type    = string
-  default = "t3.medium"
+  default = "m7i-flex.large"
 }
 
 variable "asg_min" {

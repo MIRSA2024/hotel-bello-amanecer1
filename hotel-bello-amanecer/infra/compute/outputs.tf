@@ -23,5 +23,5 @@ output "tg_api_arn" {
 }
 
 output "lab_role_arn" {
-  value = data.aws_iam_role.lab.arn
+  value = aws_iam_role.task.arn
 }

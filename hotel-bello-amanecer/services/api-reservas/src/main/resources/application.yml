@@ -25,6 +25,6 @@ management:
         enabled: true
 
 app:
-  aws-region: ${AWS_REGION:us-east-1}
+  aws-region: ${AWS_REGION:us-east-2}
   sqs-endpoint: ${SQS_ENDPOINT:}            # solo en local (ElasticMQ); en AWS queda vacío
   sqs-queue-reservas: ${SQS_QUEUE_RESERVAS:q-reservas}

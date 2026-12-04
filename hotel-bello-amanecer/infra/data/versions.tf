@@ -14,9 +14,9 @@ terraform {
 }
 
 variable "region" {
-  description = "Región de AWS (AWS Academy usa us-east-1)"
+  description = "Región de AWS (la cuenta gratuita usa us-east-2)"
   type        = string
-  default     = "us-east-1"
+  default     = "us-east-2"
 }
 
 provider "aws" {

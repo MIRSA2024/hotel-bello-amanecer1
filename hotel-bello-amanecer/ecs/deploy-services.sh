@@ -5,7 +5,7 @@ set -euo pipefail
 export MSYS_NO_PATHCONV=1
 cd "$(dirname "$0")/.."
 
-export AWS_REGION=${AWS_REGION:-us-east-1}
+export AWS_REGION=${AWS_REGION:-us-east-2}
 export IMAGE_TAG=${IMAGE_TAG:-$(cat .last-image-tag 2>/dev/null || git rev-parse --short HEAD)}
 out() { terraform -chdir="infra/$1" output -raw "$2"; }
 
@@ -14,6 +14,7 @@ export LAB_ROLE_ARN=$(out compute lab_role_arn)
 export DB_ENDPOINT=$(out data db_endpoint)
 export DB_SECRET_ARN=$(out data db_secret_arn)
 export MAIL_SECRET_ARN=$(out data mail_secret_arn)
+export ADMIN_SECRET_ARN=$(out data admin_secret_arn)
 CLUSTER=$(out compute cluster_name)
 CP=$(out compute capacity_provider)
 TG_FRONT=$(out compute tg_frontend_arn)
@@ -23,6 +24,7 @@ render() { # sustituye ${VARIABLES} del JSON sin depender de envsubst
   sed -e "s|\${ECR_REGISTRY}|$ECR_REGISTRY|g" -e "s|\${IMAGE_TAG}|$IMAGE_TAG|g" \
       -e "s|\${LAB_ROLE_ARN}|$LAB_ROLE_ARN|g" -e "s|\${DB_ENDPOINT}|$DB_ENDPOINT|g" \
       -e "s|\${DB_SECRET_ARN}|$DB_SECRET_ARN|g" -e "s|\${MAIL_SECRET_ARN}|$MAIL_SECRET_ARN|g" \
+      -e "s|\${ADMIN_SECRET_ARN}|$ADMIN_SECRET_ARN|g" \
       -e "s|\${AWS_REGION}|$AWS_REGION|g" "$1"
 }
 

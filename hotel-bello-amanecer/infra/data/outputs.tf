@@ -19,3 +19,7 @@ output "queue_urls" {
 output "mail_secret_arn" {
   value = aws_secretsmanager_secret.mail.arn
 }
+
+output "admin_secret_arn" {
+  value = aws_secretsmanager_secret.admin.arn
+}
