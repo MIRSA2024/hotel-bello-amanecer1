@@ -1,1 +1,40 @@
-/* You can add global styles to this file, and also import other style files */
+* { box-sizing: border-box; }
+body { margin: 0; background: #f5f2ec; color: #16203a; font-family: system-ui, 'Segoe UI', Roboto, sans-serif; }
+app-root { display: block; }
+.hero { position: relative; height: 520px; color: #fff; overflow: hidden; }
+.paisaje { position: absolute; inset: 0; width: 100%; height: 100%; }
+nav { position: relative; display: flex; justify-content: space-between; gap: 1rem; max-width: 1100px; margin: 0 auto; padding: 1.5rem; font-size: .75rem; letter-spacing: .2em; text-transform: uppercase; }
+.marca { color: #f3cf8e; font-weight: 700; }
+.titular { position: relative; text-align: center; padding: 3.5rem 1rem 0; }
+h1 { margin: 0; font-family: Georgia, serif; font-weight: 400; font-size: clamp(2.3rem, 6vw, 4.2rem); }
+.titular p { margin: .8rem 0 0; font-size: .9rem; letter-spacing: .35em; text-transform: uppercase; color: #fbe3bd; }
+main { position: relative; max-width: 1100px; margin: -90px auto 0; padding: 0 1rem 4rem; }
+section { background: #fff; padding: 2rem; margin-bottom: 1.5rem; border-top: 3px solid #c79a52; box-shadow: 0 18px 45px rgba(15, 27, 51, .12); }
+h2 { margin: 0 0 1.25rem; font-family: Georgia, serif; font-weight: 400; font-size: 1.5rem; }
+form { display: flex; flex-wrap: wrap; gap: 1rem; align-items: flex-end; }
+label { display: flex; flex-direction: column; flex: 1 1 160px; gap: .4rem; font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; color: #8a7a5c; }
+input, select { width: 100%; height: 46px; border: 0; border-bottom: 1px solid #cfc4ae; background: transparent; font: inherit; font-size: 1rem; color: #16203a; }
+input:focus, select:focus { outline: 0; border-bottom: 2px solid #c79a52; }
+button { height: 46px; padding: 0 2rem; border: 1px solid #16203a; background: #16203a; color: #fff; font: inherit; font-size: .75rem; letter-spacing: .18em; text-transform: uppercase; cursor: pointer; transition: .2s; }
+button:hover { background: #c79a52; border-color: #c79a52; }
+.habitaciones { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.5rem; margin-top: 2rem; }
+article { border: 1px solid #e8e0d1; transition: .25s; }
+article:hover { transform: translateY(-4px); box-shadow: 0 16px 32px rgba(15, 27, 51, .16); }
+article.activa { outline: 3px solid #c79a52; }
+.foto { position: relative; height: 170px; display: flex; justify-content: center; align-items: center; }
+.foto svg { width: 80%; height: 80%; }
+.foto span { position: absolute; top: 0; left: 0; padding: .45rem .9rem; background: #fff; font-size: .68rem; font-weight: 700; letter-spacing: .2em; }
+.SIMPLE { background: linear-gradient(160deg, #46655f, #8fab9f); }
+.DOBLE { background: linear-gradient(160deg, #8c4f3f, #d89a73); }
+.SUITE { background: linear-gradient(160deg, #16203a, #5a4a74); }
+.info { padding: 1.25rem; text-align: center; }
+.info h3 { margin: 0; font-family: Georgia, serif; font-weight: 400; font-size: 1.25rem; }
+.info p { margin: .4rem 0; color: #77705f; font-size: .9rem; }
+.info .precio { margin: 1rem 0; font-family: Georgia, serif; font-size: 1.6rem; color: #16203a; }
+.precio small { font-family: system-ui, sans-serif; font-size: .75rem; color: #77705f; }
+.info button { width: 100%; }
+.tarjeta { margin-top: 1.5rem; padding: 1.25rem; line-height: 1.8; background: #faf6ec; border-left: 3px solid #c79a52; overflow-wrap: anywhere; }
+.ok, .error { padding: 1rem 1.25rem; margin: 0 0 1rem; box-shadow: 0 8px 20px rgba(15, 27, 51, .15); }
+.ok { background: #ecfdf5; color: #065f46; }
+.error { background: #fef2f2; color: #991b1b; }
+.CONFIRMADA { color: #047857; } .RECHAZADA { color: #b91c1c; } .PENDIENTE { color: #b45309; }

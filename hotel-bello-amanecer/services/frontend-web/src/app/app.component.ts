@@ -8,7 +8,7 @@ interface Reserva { id: string; habitacionId: number; nombre: string; email: str
   fechaEntrada: string; fechaSalida: string; huespedes: number; total: number; estado: string; }
 
 /** En AWS el ALB enruta /api/* a la API. En local el frontend (8081) llama a la API en el puerto 8080. */
-const API = window.location.port === '8081' ? `${window.location.protocol}//${window.location.hostname}:8080/api` : '/api';
+const API = '/api';
 
 @Component({
   selector: 'app-root',
@@ -50,6 +50,7 @@ export class AppComponent {
   reservar(): void {
     if (!this.seleccionada) { return; }
     this.limpiar();
+    this.consulta = undefined;
     this.http.post<Reserva>(`${API}/reservas`, {
       habitacionId: this.seleccionada.id,
       nombre: this.huesped.nombre,
